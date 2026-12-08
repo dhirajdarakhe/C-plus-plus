@@ -33,6 +33,7 @@ int main1() {
     // std::async automatically runs the function asynchronously and returns a future
     std::future<int> result1 = std::async(std::launch::async, Add, 10, 20);
     std::future<int> result2 = std::async(std::launch::async, mul, 10, 20);
+    // std::future<int> result2 = std::async(std::launch::async, mul, 10, 20);
 
     std::cout << "[main] User started another operation" << std::endl;
 
@@ -46,10 +47,14 @@ int main1() {
 
 // -----------------------------------------------------------
 // Case 2: Synchronous execution using std::packaged_task
-int main2() {
+int main6() {
+
     // Wrap functions in packaged_task
     std::packaged_task<int(int,int)> task1{Add};
     std::packaged_task<int(int,int)> task2{mul};
+
+    // task1(10, 20);
+    // task2(10, 20);
 
     // Get futures to retrieve results later
     std::future<int> result1 = task1.get_future();
@@ -77,11 +82,22 @@ int main() {
     std::future<int> result1 = task1.get_future();
     std::future<int> result2 = task2.get_future();
 
+
+    // std::thread t1{std::move(task1), 10, 20};
+
     // Run packaged_task in separate threads
     std::thread t1{std::move(task1),10,20};
     std::thread t2{std::move(task2),10,20};
 
-    // .get() blocks until result is ready
+// Explanation:
+
+// Here, you explicitly create threads for each packaged_task.
+
+// std::move(task1) transfers ownership of the task into the thread.
+
+// Each task runs independently and stores its result in the linked future.
+
+// .get() blocks until result is ready
     std::cout<< "Addition is : " << result1.get() << std::endl;
     std::cout<< "Multiplication is : " << result2.get() << std::endl;
 
@@ -104,7 +120,7 @@ THEORY & KEY POINTS: Return value from threads
    - Returns a std::future, which allows main thread to get the result later.
    - Exceptions in async functions are propagated through future.get().
 
-2. std::packaged_task:
+   2. std::packaged_task:
    - Wraps a callable object (function, lambda, functor) and connects it to a future.
    - You can execute it **synchronously** in main thread or **asynchronously** using std::thread.
    - Provides more control over task execution compared to std::async.
@@ -144,17 +160,18 @@ THEORY & KEY POINTS: Return value from threads
 
 */
 
- /*
+/*
  std::packaged_task is a C++ wrapper around a callable object (like a function, lambda, or functor) that connects it to a std::future.
  
  It allows you to execute a function asynchronously and retrieve its result later.
  
+ The class template std::future provides a mechanism to access the result of asynchronous operations:
 
 
 Case 1: main thread runs everything sequentially → slower if you have multiple tasks.
 int main() {
     // Step 1: Wrap the function
-    std::packaged_task<int(int,int)> task(Add);
+    std::packaged_task<int(int,int)> task{Add};
 
     // Step 2: Get future
     std::future<int> result = task.get_future();

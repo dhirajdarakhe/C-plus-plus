@@ -42,7 +42,7 @@ void Download() {
 // Worker thread function 2 (similar to Download)
 void Download2() {
     for (int i = 0; i < SIZE; ++i) {
-        std::lock_guard<std::mutex> mtx(g_Mutex);
+      //   std::lock_guard<std::mutex> mtx(g_Mutex);
         g_Data.push_back(i);
     }
 }
@@ -51,7 +51,7 @@ void Download2() {
 int main() {
     // Step 1: Create threads
     std::thread thDownloader(Download);
-    std::thread thDownloader2(Download2);
+    std::thread thDownloader2(Download);
 
     /*
     • thDownloader starts running Download() immediately in a new thread.
@@ -119,5 +119,16 @@ THEORY & KEY POINTS: Mutex and Lock Guards
 	•	Join threads → wait until worker threads finish before main exits.
 	•	Parallel execution → multiple threads can run at the same time safely when protected by mutex.
 
+
+
+std::lock_guard	
+Simple scoped lock (locks in constructor, unlocks in destructor). No unlock before destruction.
+
+std::unique_lock	
+More flexible — can lock/unlock multiple times, 
+supports deferred locking and timed locking.
+
+std::scoped_lock (C++17)	
+Can lock multiple mutexes at once (deadlock-safe). Usually faster than manually using std::lock().
 
 */

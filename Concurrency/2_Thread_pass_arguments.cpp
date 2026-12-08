@@ -25,7 +25,7 @@ public:
     String() {
         std::cout << "String()" << std::endl;
     }
-    String(const String &) {
+    String(const String &t) {
         std::cout << "String(const String&)" << std::endl;
     }
     String & operator=(const String&) {
@@ -34,6 +34,9 @@ public:
     }
     ~String() {
         std::cout << "~String()" << std::endl;
+    }
+    void print(){
+        std::cout << "printing function" << std::endl;
     }
 };
 
@@ -57,6 +60,16 @@ int main() {
     // Step 1: Pass arguments to thread function
     // std::ref(file) ensures the thread receives a reference instead of copying the object
     std::thread threadObj(Download, std::ref(file));
+    // std::thread threadObj(Download, file); 
+    // std::cout<<file.print()<<std::endl;
+    file.print();
+    /*
+
+        file (original object in main)
+        copy #1 inside std::thread launch
+        copy #2 inside Download() argument
+
+    */
 
     std::cout << "[main] User started another operation" << std::endl;
 
@@ -104,11 +117,52 @@ THEORY: Passing arguments to thread functions
     •	Protect shared data with mutexes.
     •	Always join or detach threads to avoid crashes.
 
-
 💡 Memory Tip / Analogy
 	•	std::thread copying args = giving the thread its own copy of the book.
 	•	std::ref() = thread reads/writes your original book.
 	•	std::cref() = thread reads the original book but cannot modify it.
+	•	Remember to manage thread resources properly to avoid memory leaks and ensure smooth execution.
 
+
+
+
+simple example that clearly shows when the copy constructor is called in C++.
+
+
+#include <iostream>
+using namespace std;
+
+class Sample {
+public:
+    int x;
+
+    // Default constructor
+    Sample(int val) : x(val) {
+        cout << "Default constructor called for x = " << x << endl;
+    }
+
+    // Copy constructor
+    Sample(const Sample &obj) {
+        obj.x = this.x;
+        cout << "Copy constructor called, copied x = " << x << endl;
+    }
+
+    // Destructor
+    ~Sample() {
+        cout << "Destructor called for x = " << x << endl;
+    }
+};
+
+// Function that takes object by value
+void display(Sample s) {
+    cout << "Inside display(), value of x = " << s.x << endl;
+}
+
+int main() {
+    Sample a(10);      // Default constructor
+    Sample b = a;      // Copy constructor (copy initialization)
+    display(a);        // Copy constructor (parameter passed by value)
+    return 0;
+}
 
 */

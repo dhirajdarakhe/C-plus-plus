@@ -2,7 +2,7 @@
 // clang++ -std=c++17 -pthread 4_Thread_thread_function.cpp -o a; ./a
 // @author :  DhiraxD
 // @brief  : Thread function examples and usage
-//
+
 // This example demonstrates:
 // 1. Creating a thread using a function
 // 2. Getting thread ID
