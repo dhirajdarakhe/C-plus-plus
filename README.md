@@ -1,4 +1,4 @@
-# CPP-Advance 🚀
+# C plus plus 🚀
 
 This repository contains notes, examples, and practice problems on **Advanced C++ concepts**.  
 It is intended to strengthen understanding beyond the basics of syntax and OOP, and dive into topics used in **real-world system programming, interviews, and high-performance applications**.  
