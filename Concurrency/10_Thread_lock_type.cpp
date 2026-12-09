@@ -8,6 +8,33 @@
 // @author : DhiraxD
 
 
+/*
+
+QUESTION
+
+what  happens when     std::lock_guard<std::mutex> guard(m1); // simple RAII lockthis tries to lock but it not avaialble to lock
+does it go to sleep state until someone singles
+or continiusly check availability
+
+
+ANSWER 
+
+When Thread 2 tries to lock a mutex that Thread 1 already owns:
+1. Thread 2 gets blocked: It cannot acquire the mutex, so it waits.
+2. OS scheduler: The OS can put Thread 2 into a waiting state and schedule another runnable thread.
+3. Thread 1 unlocks: The mutex becomes available.
+4. Wake-up: The OS/runtime wakes an eligible waiting thread.
+5. Thread 2 resumes: It gets CPU time and attempts/acquires the mutex.
+One important distinction for interviews:
+
+Waking up a thread does not necessarily mean it immediately gets the CPU or the mutex. It must be scheduled and successfully acquire the mutex.
+
+Interview one-liner:
+
+"When a mutex is unavailable, the thread gets blocked instead of busy-waiting. Once the mutex becomes available, 
+the OS/runtime wakes a waiting thread, and the scheduler gives it CPU time to resume and acquire the mutex."
+
+*/
 
 #include <iostream>
 #include <thread>
@@ -51,6 +78,28 @@ void unique_lock_example(int id) {
     std::cout << "Thread " << id << " re-locked unique_lock\n";
 }
 
+// Why do we need unique_lock instead of lock_guard?
+// Both manage mutex locking automatically.
+
+// But unique_lock provides more flexibility.
+
+// Feature                  lock_guard       unique_lock
+// -----------------------------------------------------
+// Automatic locking        Yes              Yes
+// Automatic unlocking      Yes              Yes
+// Manual unlock            No               Yes
+// Lock later (deferred)    No               Yes
+// Try locking              No               Yes
+// Move ownership           No               Yes
+// Works with condition_    No               Yes
+// variable
+                         
+
+// For interviews, remember:
+// - lock_guard: Simple locking. Lock immediately, unlock automatically.
+// - unique_lock: Flexible locking. Can lock, unlock, defer locking, and transfer ownership.
+
+
 // -----------------------------------------------------------
 // Example 3: std::scoped_lock with multiple mutexes
 // -----------------------------------------------------------
@@ -58,11 +107,12 @@ std::mutex m3, m4;
 int counter3 = 0;
 
 void scoped_lock_example(int id) {
-    std::scoped_lock lock(m3, m4); // locks both safely, avoids deadlock
+    std::scoped_lock lock(m3, m4); // locks both safely, avoids deadlock // seuqence does not matter
     counter3++;
     std::cout << "Thread " << id << " incremented counter3 to " << counter3 
               << " using scoped_lock\n";
 }
+
 
 // -----------------------------------------------------------
 // Example 4: std::shared_mutex (multiple readers, one writer)

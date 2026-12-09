@@ -31,44 +31,45 @@ unordered_set<string> vis;                // visited set
 mutex mtx;                                // mutex for synchronization
 condition_variable cv;                    // condition variable
 HtmlParser* htmlParser;                   // parser instance
+int active = 0;   // threads currently processing a URL
 
-// Worker function for BFS
 void executeBFS() {
     while (true) {
         string t;
+        {
+            unique_lock<mutex> l(mtx);
+
+            // Sleep until there is work, or everything is finished
+            cv.wait(l, [&] { return !q.empty() || active == 0; });
+
+            if (q.empty()) {          // queue empty AND active == 0 -> done
+                cv.notify_all();      // wake other sleepers so they exit too
+                return;
+            }
+
+            t = q.front();
+            q.pop();
+            ++active;                 // I am now working
+            cout << "a ) Thread " << this_thread::get_id()
+                 << " visiting: " << t << " active "<< active << endl;
+        }
+
+        vector<string> urls = htmlParser->getUrls(t);   // slow work, outside the lock
+       std::this_thread::sleep_for(std::chrono::milliseconds(500));       
+    //    std::this_thread::sleep_for(std::chrono::second(1))
 
         {
             unique_lock<mutex> l(mtx);
-            // Wait max 1 second for work, then check queue
-            cv.wait_for(l, chrono::seconds(1),  [&] { return false; });
-
-/*Final Simple Answer: When the time expires, the thread re-acquires the 
-lock and enters the critical section (the code after the $\text{wait\_for}$ call). 
-It then uses the lock to safely check the queue and decide to either process work or, 
-in your case, exit the worker function.*/
-
-            if (q.empty()){
-                cout<<"stopped"<<endl;
-                return;
+            for (auto &node : urls) {
+                if (vis.insert(node).second) {          // insert returns false if seen
+                    q.push(node);
+                }
             }
-            t = q.front();
-            q.pop();
+            --active;                 // I am done
+            cout << "b ) Thread " << this_thread::get_id()
+                 << " visiting: " << t << " active "<< active << endl;
         }
-
-        cout << "Thread " << this_thread::get_id()
-             << " visiting: " << t << endl;
-
-        vector<string> urls = htmlParser->getUrls(t);
-
-        for (auto &node : urls) {
-            unique_lock<mutex> l(mtx);
-            if (!vis.count(node)) {
-                vis.insert(node);
-                q.push(node);
-            }
-        }
-
-        cv.notify_all();
+        cv.notify_all();              // new work may exist, or we may be finished
     }
 }
 
@@ -86,6 +87,7 @@ int main() {
         q.push("google.com");   // starting URL
         vis.insert("google.com");
     }
+    // not_done = 1;
 
     vector<thread> threads;
     int numThreads = 10;  // spawn 5 worker threads
