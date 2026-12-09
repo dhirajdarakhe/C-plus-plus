@@ -1,0 +1,79 @@
+clang++ -std=c++17 -pthread 14_Thread_BoundedBlockingQueue.cpp -o a; ./a
+14_Thread_BoundedBlockingQueue.cpp:110:32: error: use of undeclared identifier 'io_mtx'
+  110 |     BoundedBlockingQueue bq(4, io_mtx);   // small capacity makes blocking easy to see
+      |                                ^~~~~~
+14_Thread_BoundedBlockingQueue.cpp:148:36: error: unknown type name 'io_mtx'
+  148 |     std::lock_guard<std::mutex> lk(io_mtx);
+      |                                    ^
+14_Thread_BoundedBlockingQueue.cpp:148:35: warning: parentheses were disambiguated as a function declaration [-Wvexing-parse]
+  148 |     std::lock_guard<std::mutex> lk(io_mtx);
+      |                                   ^~~~~~~~
+14_Thread_BoundedBlockingQueue.cpp:148:36: note: add a pair of parentheses to declare a variable
+  148 |     std::lock_guard<std::mutex> lk(io_mtx);
+      |                                    ^
+      |                                    (
+1 warning and 2 errors generated.
+[tid=0x16b493000][enqueue] pushed 5, notifying not_empty_ (q.size=1/4, closed=0)
+[tid=0x16b493000][enqueue] pushed 4, notifying not_empty_ (q.size=2/4, closed=0)
+[tid=0x16b493000][enqueue] pushed 3, notifying not_empty_ (q.size=3/4, closed=0)
+[tid=0x16b6c3000][dequeue] popped 5, notifying not_full_ (q.size=2/4, closed=0)
+[cons 1] consumed 5
+[tid=0x16b6c3000][dequeue] popped 4, notifying not_full_ (q.size=1/4, closed=0)
+[tid=0x16b7db000][dequeue] popped 3, notifying not_full_ (q.size=0/4, closed=0)
+[cons 1] consumed 4
+[tid=0x16b6c3000][dequeue] queue empty, waiting on not_empty_ (q.size=0/4, closed=0)
+[cons 3] consumed 3
+[tid=0x16b7db000][dequeue] queue empty, waiting on not_empty_ (q.size=0/4, closed=0)
+[tid=0x16b51f000][enqueue] pushed 105, notifying not_empty_ (q.size=1/4, closed=0)
+[tid=0x16b51f000][enqueue] pushed 104, notifying not_empty_ (q.size=2/4, closed=0)
+[tid=0x16b6c3000][dequeue] popped 105, notifying not_full_ (q.size=1/4, closed=0)
+[tid=0x16b74f000][dequeue] popped 104, notifying not_full_ (q.size=0/4, closed=0)
+[cons 1] consumed 105
+[cons 2] consumed 104
+[tid=0x16b5ab000][enqueue] pushed 205, notifying not_empty_ (q.size=1/4, closed=0)
+[tid=0x16b5ab000][enqueue] pushed 204, notifying not_empty_ (q.size=2/4, closed=0)
+[tid=0x16b5ab000][enqueue] pushed 203, notifying not_empty_ (q.size=3/4, closed=0)
+[tid=0x16b5ab000][enqueue] pushed 202, notifying not_empty_ (q.size=4/4, closed=0)
+[tid=0x16b5ab000][enqueue] queue full, waiting on not_full_ (q.size=4/4, closed=0)
+[tid=0x16b51f000][enqueue] queue full, waiting on not_full_ (q.size=4/4, closed=0)
+[tid=0x16b637000][dequeue] popped 205, notifying not_full_ (q.size=3/4, closed=0)
+[cons 0] consumed 205
+[tid=0x16b637000][dequeue] popped 204, notifying not_full_ (q.size=2/4, closed=0)
+[cons 0] consumed 204
+[tid=0x16b637000][dequeue] popped 203, notifying not_full_ (q.size=1/4, closed=0)
+[cons 0] consumed 203
+[tid=0x16b637000][dequeue] popped 202, notifying not_full_ (q.size=0/4, closed=0)
+[tid=0x16b6c3000][dequeue] queue empty, waiting on not_empty_ (q.size=0/4, closed=0)
+[cons 0] consumed 202
+[tid=0x16b5ab000][enqueue] pushed 201, notifying not_empty_ (q.size=1/4, closed=0)
+[prod 2] enq op is done
+[tid=0x16b6c3000][dequeue] popped 201, notifying not_full_ (q.size=0/4, closed=0)
+[cons 1] consumed 201
+[tid=0x16b6c3000][dequeue] queue empty, waiting on not_empty_ (q.size=0/4, closed=0)
+[tid=0x16b51f000][enqueue] pushed 103, notifying not_empty_ (q.size=1/4, closed=0)
+[tid=0x16b7db000][dequeue] popped 103, notifying not_full_ (q.size=0/4, closed=0)
+[tid=0x16b493000][enqueue] pushed 2, notifying not_empty_ (q.size=1/4, closed=0)
+[cons 3] consumed 103
+[tid=0x16b493000][enqueue] pushed 1, notifying not_empty_ (q.size=2/4, closed=0)
+[prod 0] enq op is done
+[tid=0x16b51f000][enqueue] pushed 102, notifying not_empty_ (q.size=3/4, closed=0)
+[tid=0x16b51f000][enqueue] pushed 101, notifying not_empty_ (q.size=4/4, closed=0)
+[prod 1] enq op is done
+[tid=0x16b74f000][dequeue] popped 2, notifying not_full_ (q.size=3/4, closed=0)
+[cons 2] consumed 2
+[tid=0x16b74f000][dequeue] popped 1, notifying not_full_ (q.size=2/4, closed=0)
+[tid=0x1f2d82240][close] setting closed_=true, broadcasting to waiters (q.size=2/4, closed=1)
+[tid=0x16b6c3000][dequeue] popped 102, notifying not_full_ (q.size=1/4, closed=1)
+[cons 2] consumed 1
+[tid=0x16b74f000][dequeue] popped 101, notifying not_full_ (q.size=0/4, closed=1)
+[cons 2] consumed 101
+[tid=0x16b74f000][dequeue] closed_ and queue empty, exiting consumer (q.size=0/4, closed=1)
+[cons 2] exited cleanly
+[cons 1] consumed 102
+[tid=0x16b6c3000][dequeue] closed_ and queue empty, exiting consumer (q.size=0/4, closed=1)
+[cons 1] exited cleanly
+[tid=0x16b637000][dequeue] closed_ and queue empty, exiting consumer (q.size=0/4, closed=1)
+[cons 0] exited cleanly
+[tid=0x16b7db000][dequeue] closed_ and queue empty, exiting consumer (q.size=0/4, closed=1)
+[cons 3] exited cleanly
+[main] all threads joined, final size=0

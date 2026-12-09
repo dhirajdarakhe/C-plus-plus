@@ -6,35 +6,36 @@ using namespace std;
 
 class Semaphore {
 private:
-    mutex m;                    // protects shared variable 'count'
+    mutex m;                    // protects shared variable 'available'
     condition_variable cv;      // to block/wake threads
-    int count;                  // number of available resources
+    int available;                  // number of available resources
     int capacity;               // maximum number of resources
     
 public:
     // Constructor: initialize with a number of permits
-    Semaphore(int initialCount = 1) : count(initialCount), capacity(initialCount) {}
+    Semaphore(int initialavailable = 2) : available(initialavailable), capacity(initialavailable) {}
 
-    // Wait (P operation): decrease count if < capacity, otherwise wait
+    // Wait (P operation): decrease available if < capacity, otherwise wait
     void wait() {
         unique_lock<mutex> lock(m);
-        cv.wait(lock, [&]() { return count > 0; }); // wait until count > 0
-        count--; // occupy one resource
+        cout<<" wait "<< available << endl;
+        cv.wait(lock, [&]() { return available > 0; }); // wait until available > 0
+        available--; // occupy one resource
         cv.notify_all();    
     }
 
-    // Signal (V operation): increase count and notify one waiting thread
+    // Signal (V operation): increase available and notify one waiting thread
     void signal() {
         unique_lock<mutex> lock(m);
-        cv.wait(lock, [&]() { return count < capacity; }); // wait until count > 0
-        count++;              // release resource
+        cv.wait(lock, [&]() { return available < capacity; }); // wait until available > 0
+        available++;              // release resource
         cv.notify_all();     
     }
 };
 
 
 
-Semaphore sem(); // allow only 2 threads to run at a time
+Semaphore sem; // allow only 2 threads to run at a time
 
 void worker(int id) {
     sem.wait();  // try to enter (may block if limit reached)
