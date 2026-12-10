@@ -13,6 +13,14 @@ std::condition_variable cv;
 enum Type { NONE, PIRATE, NINJA };
 Type boat_turn = NONE;
 
+// The River Crossing problem (Pirates and Ninjas)
+// Problem statement
+// Pirates and Ninjas want to cross a river on a boat. The rules:
+// The boat holds exactly 3 people (BOAT_CAPACITY).
+// Never mix the two groups. A boat carries only Pirates or only Ninjas.
+// The boat leaves when it is full, or when no one else of the same group can join (the queue is empty or the next person is from the other group).
+// People board in arrival order (FIFO), so nobody starves.
+// Each person is a thread. The solution must be thread-safe, with no deadlock and no one left behind.
 
 
 std::mutex queue_mx;
