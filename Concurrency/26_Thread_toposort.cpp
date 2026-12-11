@@ -108,38 +108,7 @@ class JobScheduler {
 
 };
 int main(){
-    // vector<Job> jobs = {
-    //     {1, 
-    //     [](){ 
-    //         this_thread::sleep_for(std::chrono::seconds(2));
-    //         cout<<"Task1 is done "<<endl;
-    //     },
-    //     {}
-    //    },
-    //    {2,[](){
-    //     std::this_thread::sleep_for(std::chrono::seconds(2));
-    //     cout<<"Task2 is done "<<endl;
-    //    },
-    //    {1}
-    //   },
-    //   {
-    //     3,
-    //     [](){
-    //         std::this_thread::sleep_for(std::chrono::seconds(2));
-    //         cout<<"Task3 is done "<<endl;
-    //     },
-    //     {2}
-    //   },
-    //   {
-    //     4,
-    //     [](){
-    //         std::this_thread::sleep_for(std::chrono::seconds(2));
-    //         cout<<"Task4 is done "<<endl;
-    //     },
-    //     { 3}
-    //   }
-    // };
-   
+ 
     vector<Job> jobs = {
         {1, [](){ this_thread::sleep_for(1s); cout<<"Task1 done\n"; }, {}},
         {2, [](){ this_thread::sleep_for(1s); cout<<"Task2 done\n"; }, {}},
@@ -159,5 +128,5 @@ int main(){
     
         {12, [](){ this_thread::sleep_for(1s); cout<<"Task12 done\n"; }, {10,11}},
     };
-    JobScheduler jobScheduler(jobs,2);
+    JobScheduler jobScheduler(jobs, 2);
 }

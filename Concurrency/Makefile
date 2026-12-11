@@ -1,2 +1,2 @@
-a1:13_Thread_BFS.cpp
-	clang++ -std=c++17 -pthread 20_Traffic_problem2.cpp -o a; ./a
+a1:21_River_Crossing2.cpp
+	clang++ -std=c++17 -pthread 21_River_Crossing2.cpp -o a; ./a

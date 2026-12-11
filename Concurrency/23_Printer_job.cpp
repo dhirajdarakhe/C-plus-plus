@@ -1,3 +1,11 @@
+// The Print Queue problem (Printers and Employees)
+// Problem statement
+// Several employees submit print jobs, and a small number of printers print them. The rules:
+// Jobs are SMALL (about 1 second to print) or LARGE (about 4 seconds).
+// There are 2 printers (threads) and 5 employees (threads), each submitting 4 jobs.
+// Priority: small jobs go before large jobs.
+// Thread-safe, no busy-waiting, and every job must eventually be printed.
+
 #include <iostream>
 #include <thread>
 #include <mutex>
@@ -40,7 +48,6 @@ void print_job(int printer_id, PrintJob job) {
 void printer_thread(int printer_id) {
     while (true) {
         PrintJob job;
-        bool has_job = false;
 
         std::unique_lock<std::mutex> lock(queue_mutex);
         cv.wait(lock, [] { return !small_jobs.empty() || !large_jobs.empty(); });

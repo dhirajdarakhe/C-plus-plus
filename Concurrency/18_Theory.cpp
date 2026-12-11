@@ -113,6 +113,7 @@ class Semaphore {
 public:
     Semaphore(int c) {
         capacity = c;
+        count = c;
     }
 
     void wait() {
@@ -485,7 +486,11 @@ This happens automatically via OS-level scheduling.
 
 But if you want controlled wake-up based on specific logic (not just lock availability), you need a condition variable.
 
-
-
+One-line summary
+wait = block until condition
+wait_for = block until condition or timeout duration
+wait_until = block until condition or absolute deadline
+notify_one = wake one thread
+notify_all = wake everyone
 
 */

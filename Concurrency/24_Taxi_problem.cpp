@@ -1,3 +1,13 @@
+// Problem statement
+// Passengers arrive at a taxi stand and each is a thread. Each belongs to a group (1, 2 or 3). The rules:
+// The taxi holds at most 4 passengers.
+// Group 1 never shares a taxi with groups 2 or 3. Group 1 passengers can ride with other group 1 passengers, and groups 2 and 3 can mix with each other. (Your comment says "Group 1 rides alone", but the code allows several group 1 passengers together.)
+// Passengers board in arrival order (FIFO).
+// The taxi leaves when it is full, when no one is waiting, or when the next person in line is incompatible.
+// While the taxi is out, new arrivals wait. Thread-safe, no deadlock.
+
+
+
 #include <iostream>
 #include <thread>
 #include <mutex>

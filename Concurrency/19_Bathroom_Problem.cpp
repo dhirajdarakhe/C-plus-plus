@@ -1,3 +1,13 @@
+// Problem statement
+// A bathroom is shared by two parties, Democrats (D) and Republicans (R). The rules:
+// Capacity: at most 3 people can be inside at the same time.
+// Same party only: Democrats and Republicans must never be inside together. If a D is inside, only Ds may enter, and vice versa.
+// Empty bathroom: when it is empty, either party can enter first.
+// Each person uses the bathroom for some amount of time, then leaves.
+// Write a thread-safe solution where each person is a thread, with no deadlock.
+// Fairness (the hard part): a stream of one party must not starve the other party forever.
+
+
 #include <iostream>
 #include <thread>
 #include <mutex>
@@ -14,16 +24,6 @@ struct Person { ///Users/dhirajdarakhe/CF-LC/Dhirax_thread_in_CPP/DONE/19_Bathro
 };
 
 // r[1000s],d[10],d,d,d,d,d,d,d,d,d,d,d,d,d,d,d[200s]
-
-
-// Problem statement
-// A bathroom is shared by two parties, Democrats (D) and Republicans (R). The rules:
-// Capacity: at most 3 people can be inside at the same time.
-// Same party only: Democrats and Republicans must never be inside together. If a D is inside, only Ds may enter, and vice versa.
-// Empty bathroom: when it is empty, either party can enter first.
-// Each person uses the bathroom for some amount of time, then leaves.
-// Write a thread-safe solution where each person is a thread, with no deadlock.
-// Fairness (the hard part): a stream of one party must not starve the other party forever.
 
 mutex mtx;
 condition_variable cv;

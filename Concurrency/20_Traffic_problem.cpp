@@ -1,3 +1,13 @@
+// The Traffic Light Problem (4-way intersection)
+// Problem statement
+// An intersection has four approaches: North, East, South, West. A single traffic light controller gives the green light to one direction at a time, rotating in order (N → E → S → W → N).
+// Rules:
+// One direction at a time: only cars from the direction that currently has the green light may cross. All other directions wait.
+// Each car is a thread. Cars arrive at random times from random directions.
+// A controller thread changes the light every fixed interval (3 seconds here), cycling through directions.
+// Fairness (FCFS): within one direction, cars cross in the order they arrived.
+// Thread-safe, no deadlock, no car crossing on red.
+
 
 #include <iostream>
 #include <thread>
@@ -12,19 +22,7 @@
 
 
 
-/*
-The Traffic Light Problem (4-way intersection)
-Problem statement
-An intersection has four approaches: North, East, South, West. A single traffic light controller gives the green light to one direction at a time, rotating in order (N → E → S → W → N).
-Rules:
-One direction at a time: only cars from the direction that currently has the green light may cross. All other directions wait.
-Each car is a thread. Cars arrive at random times from random directions.
-A controller thread changes the light every fixed interval (3 seconds here), cycling through directions.
-Fairness (FCFS): within one direction, cars cross in the order they arrived.
-Thread-safe, no deadlock, no car crossing on red.
 
-
-*/
 enum Direction { NORTH = 0, EAST = 1, SOUTH = 2, WEST = 3 };
 // cmd 
 // clang++ -std=c++17 -pthread 20_Traffic_problem.cpp -o a; ./a

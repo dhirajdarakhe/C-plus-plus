@@ -62,7 +62,6 @@ public:
             q1_rear = free_index;
         }
         cout<<"q1_front " << q1_front << " q1_rear " << q1_rear <<  " " << arr[q1_rear].data << "\n";
-        
     }
     
     void insertQueue2(int value) {

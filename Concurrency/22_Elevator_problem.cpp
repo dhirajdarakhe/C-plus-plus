@@ -1,3 +1,12 @@
+// The Elevator problem (Up/Down passengers)
+// Problem statement
+// An elevator carries at most 4 people. Passengers want to go UP or DOWN, and each is a thread. The rules:
+// Capacity: at most 4 inside at once.
+// Same direction only: the elevator never carries UP and DOWN passengers together. If it is moving UP, only UP passengers may board.
+// Direction change: the direction can switch only when the elevator is empty.
+// No starvation: a steady stream of UP passengers must not block DOWN passengers forever.
+// Thread-safe, with no deadlock.
+
 #include <iostream>
 #include <thread>
 #include <mutex>
@@ -5,6 +14,7 @@
 #include <vector>
 #include <chrono>
 #include <random>
+
 
 enum Direction { NONE, UP, DOWN };
 
