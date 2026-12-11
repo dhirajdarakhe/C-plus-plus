@@ -42,7 +42,6 @@ public:
     ThreadPool(const ThreadPool &) = delete;
     ThreadPool &operator=(const ThreadPool &) = delete;
     ~ThreadPool() { shutdown(); }
-
     template <class F, class... A>
     auto submit(F &&f, A &&...a) -> std::future<std::invoke_result_t<std::decay_t<F>, std::decay_t<A>...>>
     {
