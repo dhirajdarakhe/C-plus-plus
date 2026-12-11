@@ -41,9 +41,10 @@ public:
         std::unique_lock<std::mutex> lock(mtx_);
         not_empty_.wait(lock, [this]() { return !q_.empty() || closed_; });
 
-        if (q_.empty()) {
+        if (q_.empty() && closed_) {
             return false;
         }
+        if(q_.empty()) return true;
 
         out = q_.front();
         q_.pop();

@@ -86,7 +86,7 @@ Offset:  8
 **Step 4: Tail padding**
 
 - Current total size = 9 bytes.
-- Maximum alignment of the struct = 4 bytes.
+- Maximum alignment of the struct = 4 bytes.              <------------- This is IMPORTANT LINE
 - Struct size must be a multiple of 4.
 - 9 is not divisible by 4.
 - Therefore, compiler adds 3 tail padding bytes.

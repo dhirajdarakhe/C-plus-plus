@@ -186,7 +186,8 @@ class Allocator {
         // Note: Very large n values could overflow.
         // A production allocator should check this.
 
-        return (n + ALIGN - 1) & ~(ALIGN - 1);
+        // return (n + ALIGN - 1) & ~(ALIGN - 1); 
+        return (((n + ALIGN - 1) / (ALIGN)) * ALIGN);
     }
 
 

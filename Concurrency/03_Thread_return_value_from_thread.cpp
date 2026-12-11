@@ -87,7 +87,7 @@ int main() {
 
     // Run packaged_task in separate threads
     std::thread t1{std::move(task1),10,20};
-    std::thread t2{std::move(task2),10,20};
+    std::thread t2(std::move(task2),10,20);
 
 // Explanation:
 
