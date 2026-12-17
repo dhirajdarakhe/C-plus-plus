@@ -63,6 +63,7 @@ int main6() {
     // Call tasks **synchronously** in main thread
     task1(10,20);
     task2(10,20);
+    // if I comment out above two lines It then main thread will wait forevere at result1.get(),
 
     // .get() will return immediately because tasks are already executed
     std::cout<< result1.get() << std::endl;

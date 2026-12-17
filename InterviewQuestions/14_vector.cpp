@@ -3,8 +3,7 @@
 #include <new>
 #include <utility>
 #include <string>
-
-
+#include <bits/std++.h>
 
 /*
 int* p = static_cast<int*>(::operator new(sizeof(int)));

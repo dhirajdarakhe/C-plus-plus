@@ -37,6 +37,9 @@ class Allocator {
     // 1u << 16 means:
     // 1 shifted left by 16 positions = 2^16 = 65536 bytes.
     //
+    // Instead of allocating and freeing many small objects one by one, 
+    // memory is taken from a larger pre-allocated block called an arena.
+    //
     // Therefore, our arena has 64 KB of memory.
 
     static constexpr std::size_t ARENA_SIZE = 1u << 16;
