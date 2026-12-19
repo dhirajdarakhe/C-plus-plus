@@ -5,12 +5,12 @@
 #include <unordered_map>
 #include <vector>
 using namespace std;
-using Clock = chrono::steady_clock;
+// using Clock = chrono::steady_clock;
 
 // Token bucket for ONE key (e.g. userId or userId:campaignId)
 struct Bucket {
     double tokens;
-    Clock::time_point last;
+    chrono::steady_clock::time_point last;
 };
 
 class RateLimiter {
@@ -32,7 +32,7 @@ public:
     // true = allowed, false = rejected
     bool allow(const string& key) {
         Shard& sh = shardFor(key);
-        auto now = Clock::now();
+        auto now = chrono::steady_clock::now();
         lock_guard<mutex> lock(sh.mu);          // only this shard is locked
 
         auto it = sh.map.find(key);
@@ -40,6 +40,7 @@ public:
             it = sh.map.emplace(key, Bucket{capacity_, now}).first;
 
         Bucket& b = it->second;
+        // double secs = chrono::duration<double>(now - b.last).count();
         double secs = chrono::duration<double>(now - b.last).count();
         b.tokens = min(capacity_, b.tokens + secs * ratePerSec_);  // lazy refill
         b.last = now;

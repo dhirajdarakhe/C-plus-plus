@@ -3,7 +3,7 @@
 #include <new>
 #include <utility>
 #include <string>
-#include <bits/std++.h>
+// #include <bits/std++.h>
 
 /*
 int* p = static_cast<int*>(::operator new(sizeof(int)));
@@ -59,31 +59,38 @@ int main() {
 
 */
 template <typename T>
-class Vec {
-    T* data = nullptr;
+class Vec
+{
+    T *data = nullptr;
     size_t sz = 0;
     size_t cap = 0;
 
     // Allocate raw memory (no objects created yet)
-    T* allocate(size_t n) {
-        return static_cast<T*>(::operator new(n * sizeof(T)));
+    T *allocate(size_t n)
+    {
+        return static_cast<T *>(::operator new(n * sizeof(T)));
     }
 
     // Increase capacity
-    void grow(size_t newCap) {
-        T* newData = allocate(newCap);
+    void grow(size_t newCap)
+    {
+        T *newData = allocate(newCap);
         size_t i = 0;
 
-        try {
+        try
+        {
             // Move old elements into new memory
-            for (; i < sz; i++) {
+            for (; i < sz; i++)
+            {
                 new (newData + i)
                     T(std::move_if_noexcept(data[i]));
             }
         }
-        catch (...) {
+        catch (...)
+        {
             // Destroy already-created elements
-            while (i > 0) {
+            while (i > 0)
+            {
                 newData[--i].~T();
             }
 
@@ -92,7 +99,8 @@ class Vec {
         }
 
         // Destroy old elements
-        for (size_t j = 0; j < sz; j++) {
+        for (size_t j = 0; j < sz; j++)
+        {
             data[j].~T();
         }
 
@@ -104,21 +112,25 @@ class Vec {
     }
 
 public:
-
     Vec() = default;
 
     // Copy constructor
-    Vec(const Vec& other) {
-        if (other.sz > 0) {
+    Vec(const Vec &other)
+    {
+        if (other.sz > 0)
+        {
             data = allocate(other.sz);
             cap = other.sz;
 
-            try {
-                for (; sz < other.sz; sz++) {
+            try
+            {
+                for (; sz < other.sz; sz++)
+                {
                     new (data + sz) T(other.data[sz]);
                 }
             }
-            catch (...) {
+            catch (...)
+            {
                 clear();
                 ::operator delete(data);
                 throw;
@@ -127,7 +139,8 @@ public:
     }
 
     // Move constructor // Rvalue Reference in C++.
-    Vec(Vec&& other) {
+    Vec(Vec &&other)
+    {
         data = other.data;
         sz = other.sz;
         cap = other.cap;
@@ -138,7 +151,8 @@ public:
     }
 
     // Assignment using copy-and-swap
-    Vec& operator=(Vec other) noexcept {
+    Vec &operator=(Vec other)
+    {
         std::swap(data, other.data);
         std::swap(sz, other.sz);
         std::swap(cap, other.cap);
@@ -146,85 +160,104 @@ public:
     }
 
     // Destructor
-    ~Vec() {
+    ~Vec()
+    {
         clear();
         ::operator delete(data);
     }
 
     // Reserve memory
-    void reserve(size_t n) {
-        if (n > cap) {
+    void reserve(size_t n)
+    {
+        if (n > cap)
+        {
             grow(n);
         }
     }
 
     // Insert element
-    template <typename... Args>
-    T& emplace_back(Args&&... args) {
- 
-        if (sz == cap) {
-            // Create temporary first (handles aliasing)
-            T temp(std::forward<Args>(args)...);
+    T &emplace_back(T f)
+    {
+
+        if (sz == cap)
+        {
 
             // Double capacity
             grow(cap == 0 ? 1 : cap * 2);
 
             // Insert temporary into new memory
-            new (data + sz) T(std::move(temp));
+            new (data + sz) T(f);
         }
-        else {
-            // Directly create object in available memory
-            new (data + sz) T(std::forward<Args>(args)...);
+        else
+        {
+            new (data + sz) T(f);
         }
 
         return data[sz++];
     }
 
-    void push_back(const T& value) {
+    void push_back(const T &value)
+    {
         emplace_back(value);
     }
 
-    void push_back(T&& value) {
+    void push_back(T &&value)
+    {
         emplace_back(std::move(value));
     }
 
     // Remove last element
-    void pop_back() {
+    void pop_back()
+    {
         data[--sz].~T();
     }
 
     // Remove all elements
-    void clear() {
-        while (sz > 0) {
+    void clear()
+    {
+        while (sz > 0)
+        {
             pop_back();
         }
     }
 
     // Access elements
-    T& operator[](size_t i) {
+    T &operator[](size_t i)
+    {
         return data[i];
     }
 
-    size_t size() const {
+    size_t size() const
+    {
         return sz;
     }
 
-    size_t capacity() const {
+    size_t capacity() const
+    {
         return cap;
     }
 
-    T* begin() {
+    T *begin()
+    {
         return data;
     }
 
-    T* end() {
+    T *end()
+    {
         return data + sz;
     }
 };
 
-int main() {
+int main()
+{
     Vec<std::string> v;
 
+    v.push_back("Apple");
+    v.push_back("Banana");
+    v.push_back("Mango");
+    v.push_back("Apple");
+    v.push_back("Banana");
+    v.push_back("Mango");
     v.push_back("Apple");
     v.push_back("Banana");
     v.push_back("Mango");
@@ -238,12 +271,13 @@ int main() {
 
     return 0;
 }
+/*
 
-I simplified a performance-critical decision system from a multi-step evaluation into a direct constant-time lookup, 
+I simplified a performance-critical decision system from a multi-step evaluation into a direct constant-time lookup,
 so the platform could make decisions much faster during traffic-heavy live events.
 
 Imagine a website or app deciding, in a split second, which advertisement to show a user. That decision happens while the page is loading, so it needs to be extremely fast.
-Originally, the system had to go through 7 different checks every time it handled a request for certain live-event advertising deals. 
+Originally, the system had to go through 7 different checks every time it handled a request for certain live-event advertising deals.
 A “live event” here could be something like a sports match, award show, election night, or product launch—moments when traffic spikes and advertisers care a lot about timing.
 I redesigned that process so that instead of walking through 7 steps, the system could make the same decision in essentially one direct lookup.
 
@@ -257,16 +291,16 @@ So even a small optimization in the hot path can have a large real-world impact.
 
 
 
-One of the projects I worked on was **SequencePlus**, a proposed sequential ad-serving platform inspired by continuous content feeds like Instagram Reels. 
+One of the projects I worked on was **SequencePlus**, a proposed sequential ad-serving platform inspired by continuous content feeds like Instagram Reels.
 We designed it as part of an internal engineering hackathon.
 
-The problem we wanted to solve was that traditional ad serving generally evaluates individual impressions independently. 
+The problem we wanted to solve was that traditional ad serving generally evaluates individual impressions independently.
 As a result, users could receive repetitive advertisements or see campaign creatives in the wrong order.
 
 Our idea was to maintain an advertising sequence for each user and campaign.
 
-For example, an advertiser could configure three stages: **Awareness, Consideration and Conversion**, with separate creatives, 
-frequency caps and completion windows for each stage. 
+For example, an advertiser could configure three stages: **Awareness, Consideration and Conversion**, with separate creatives,
+frequency caps and completion windows for each stage.
 The system would determine which creative should be served next based on the user's previous interactions and campaign state.
 
 From the backend perspective, we explored an architecture involving three main components: **Activate, AdServer and Aerospike**.
@@ -280,17 +314,17 @@ The most challenging technical aspect we explored was **concurrency and state sy
 Imagine two requests for the same user arriving at different AdServer instances simultaneously.
  Both requests could read the same previous campaign state and independently decide to serve the same creative. This could result in inconsistent sequence progression.
 
-To address this problem, we proposed a **distributed locking mechanism** around the deal-clearing and state-transition operation. 
+To address this problem, we proposed a **distributed locking mechanism** around the deal-clearing and state-transition operation.
 The intention was to ensure that only one request could process a particular user-campaign combination at a time, preventing conflicting state updates.
 
-The project involved thinking through several backend engineering challenges, including distributed state management, concurrency control, 
+The project involved thinking through several backend engineering challenges, including distributed state management, concurrency control,
 frequency capping and maintaining consistent ad sequences.
 
-**One important clarification is that SequencePlus remained at the design and proposal stage.** We developed the architecture and 
-explored the technical approach during the hackathon, but the project did not move into full implementation or production deployment. 
+**One important clarification is that SequencePlus remained at the design and proposal stage.** We developed the architecture and
+explored the technical approach during the hackathon, but the project did not move into full implementation or production deployment.
   Further technical validation was needed before it could be taken forward.
 
-Although it wasn't implemented, the project gave me valuable exposure to designing distributed backend systems and reasoning 
+Although it wasn't implemented, the project gave me valuable exposure to designing distributed backend systems and reasoning
 about concurrency, consistency and state management.
 
 If the interviewer asks...	Be clear about...
@@ -303,3 +337,5 @@ What did you personally contribute?	Explain the specific architecture, problem a
 One important suggestion: Avoid saying “we introduced distributed locking” or “this helped prevent conflicting state transitions.” Those statements sound like you implemented and tested the solution. Say “we proposed distributed locking to prevent conflicting state transitions.”
 
 That distinction will help you handle follow-up questions confidently and honestly.
+
+*/

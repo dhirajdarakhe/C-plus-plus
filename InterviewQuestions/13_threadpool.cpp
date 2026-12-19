@@ -51,12 +51,6 @@ public:
     {
         if (n <= 0)
             throw std::invalid_argument("Invalid thread count");
-
-        // for (int i = 0; i < n; i++)
-        // {
-        //     workers.emplace_back([this]
-        //                          { work(); });
-        // }
         for (int i = 0; i < n; i++)
         {
             workers.emplace_back(&ThreadPool::work, this);
