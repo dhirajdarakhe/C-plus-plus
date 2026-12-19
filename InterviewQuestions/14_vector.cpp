@@ -126,8 +126,8 @@ public:
         }
     }
 
-    // Move constructor
-    Vec(Vec&& other) noexcept {
+    // Move constructor // Rvalue Reference in C++.
+    Vec(Vec&& other) {
         data = other.data;
         sz = other.sz;
         cap = other.cap;
@@ -161,7 +161,7 @@ public:
     // Insert element
     template <typename... Args>
     T& emplace_back(Args&&... args) {
-
+ 
         if (sz == cap) {
             // Create temporary first (handles aliasing)
             T temp(std::forward<Args>(args)...);

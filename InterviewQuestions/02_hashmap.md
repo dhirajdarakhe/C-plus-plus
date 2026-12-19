@@ -1,7 +1,5 @@
 # C++ unordered_map — Internal Working & Interview Notes
 
-**Interview Focus:** Arista Networks | C++ | Backend / Systems  
-**Priority:** P0
 
 ---
 
@@ -696,7 +694,7 @@ Therefore, worst-case lookup is O(n).
 
 ---
 
-# 13. Important Arista Interview Questions
+# 13. Important Interview Questions
 
 ## P0 — Must Prepare
 
@@ -815,7 +813,7 @@ Equality Comparison
 
 # Final Interview Strategy
 
-For Arista, prioritize:
+For MNC, prioritize:
 
 1. Internal working of hash table.
 2. Collision handling and separate chaining.

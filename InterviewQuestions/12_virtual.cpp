@@ -4,13 +4,22 @@
 #include <cstring>
 
 struct A {
-    virtual void f() { std::puts("A::f"); }
-    virtual ~A() { std::puts("~A"); }
+    // virtual 
+    void f() { std::puts("A::f"); }
+    // virtual -> not allowed -> not possible
+    A() {
+        std::puts("C-A");
+    }
+    virtual 
+    ~A() { std::puts("D-A"); }
     int a = 1;
 };
 struct B : A {
-    void f() override { std::puts("B::f"); }
-    ~B() override { std::puts("~B"); }
+    void f()  { std::puts("B::f"); }
+    B(){
+           std::puts("C-B");
+    }
+    ~B() { std::puts("D-B"); }
     int b = 2;
 };
 
@@ -44,32 +53,35 @@ struct Der : Base {
 };
 
 int main() {
-    std::printf("sizeof NoV=%zu WithV=%zu A=%zu B=%zu M1=%zu M2=%zu MI=%zu\n",
-                sizeof(NoV), sizeof(WithV), sizeof(A), sizeof(B), sizeof(M1),
-                sizeof(M2), sizeof(MI));
+    // std::printf("sizeof NoV=%zu WithV=%zu A=%zu B=%zu M1=%zu M2=%zu MI=%zu\n",
+    //             sizeof(NoV), sizeof(WithV), sizeof(A), sizeof(B), sizeof(M1),
+    //             sizeof(M2), sizeof(MI));
 
-    B b;
-    A* pa = &b;
-    pa->f(); // dynamic dispatch -> B::f
+    A* a = new B;
+    a->f(); // dynamic dispatch -> B::f
+    delete a;
+    // B b;
+    // A a = b;
+    
 
-    // peek at vptr (implementation-specific, for understanding only)
-    void** vptr = *reinterpret_cast<void***>(pa);
-    std::printf("vptr slot0=%p slot1=%p (f, then dtor entries)\n", vptr[0],
-                vptr[1]);
+    // // peek at vptr (implementation-specific, for understanding only)
+    // void** vptr = *reinterpret_cast<void***>(pa);
+    // std::printf("vptr slot0=%p slot1=%p (f, then dtor entries)\n", vptr[0],
+    //             vptr[1]);
 
-    // slicing: copy a B into an A -> vptr is reset to A's, derived data lost
-    A sliced = b;
-    sliced.f(); // prints A::f
-    std::printf("sliced sizeof=%zu\n", sizeof(sliced));
+    // // slicing: copy a B into an A -> vptr is reset to A's, derived data lost
+    // A sliced = b;
+    // sliced.f(); // prints A::f
+    // std::printf("sliced sizeof=%zu\n", sizeof(sliced));
 
-    // MI: casting to the 2nd base adjusts the pointer
-    MI mi;
-    M2* p2 = &mi;
-    std::printf("&mi=%p  (M2*)=%p  delta=%td\n", (void*)&mi, (void*)p2,
-                (char*)p2 - (char*)&mi);
+    // // MI: casting to the 2nd base adjusts the pointer
+    // MI mi;
+    // M2* p2 = &mi;
+    // std::printf("&mi=%p  (M2*)=%p  delta=%td\n", (void*)&mi, (void*)p2,
+    //             (char*)p2 - (char*)&mi);
 
-    // virtual dtor: delete through base pointer runs ~B then ~A
-    A* heap = new B;
-    delete heap;
+    // // virtual dtor: delete through base pointer runs ~B then ~A
+    // A* heap = new B;
+    // delete heap;
     return 0;
 }
