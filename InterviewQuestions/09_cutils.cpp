@@ -6,6 +6,13 @@
 #include <cassert>
 #include <iostream>
 
+void* my_memcpy(void* dst, const void* src, size_t n) {
+    unsigned char* d = static_cast<unsigned char*>(dst);
+    const unsigned char* s = static_cast<const unsigned char*>(src);
+    while (n--) *d++ = *s++;
+    return dst;
+}
+
 void* my_memmove(void* dst, const void* src, std::size_t n) {
     auto* d = static_cast<unsigned char*>(dst);
     auto* s = static_cast<const unsigned char*>(src);

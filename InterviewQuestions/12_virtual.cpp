@@ -85,3 +85,35 @@ int main() {
     // delete heap;
     return 0;
 }
+
+
+
+/*
+
+#include <iostream>
+using namespace std;
+
+class A {
+    int x;
+};
+
+class B {
+    int x;
+public:
+    virtual void show() {}
+};
+
+int main() {
+    cout << "Size of class A: " << sizeof(A) << endl;
+    cout << "Size of class B: " << sizeof(B) << endl;
+
+    return 0;
+}
+
+Size of class A: 4
+Size of class B: 16
+
+When inheritance is declared as virtual, the derived classes share a single common base class instance, so ambiguity is removed.
+
+
+*/

@@ -42,7 +42,6 @@ class String{
 
 };
 
-// 
 
 ostream& operator<<(ostream&out, String& str){
     out << str.res;

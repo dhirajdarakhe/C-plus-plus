@@ -5,6 +5,7 @@
 #include <cassert>
 #include <iostream>
 #include <new>
+#include <bits/stdc++.h>
 
 class Pool {
     // While a slot is FREE, its first bytes are reused as this "next" pointer.
