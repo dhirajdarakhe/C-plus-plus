@@ -53,7 +53,7 @@ int counter1 = 0;
 void lock_guard_example(int id) {
     std::lock_guard<std::mutex> guard(m1); // simple RAII lock
     counter1++;
-    std::cout << "Thread " << id << " incremented counter1 to " << counter1 
+    std::cout << " Thread " << id << " incremented counter1 to " << counter1 
               << " using lock_guard\n";
 }
 

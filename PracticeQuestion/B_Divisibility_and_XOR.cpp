@@ -265,7 +265,7 @@ pytest "scale_test_for_live_events_v3.py::test_scale_live_events_targeting" -s
 
 ## 4. Metrics to Capture & Final Report Template
 
-For each scenario, capture the following numbers from your AdServer benchmark logs or deal stats dumps:
+For each scenario, capture the following numbers from your AdServer benchmark logs or deal stats du>mps:
 
 | Metric | Measurement Unit | Extraction Source | Description |
 |---|---|---|---|

@@ -11,5 +11,8 @@ https://www.youtube.com/watch?v=Bf8a6IC1dE8
 https://www.youtube.com/watch?v=vFZTxvUoZSU
 https://www.youtube.com/watch?v=zuegQmMdy8M
 
+4 crazy question
+https://harsh05.medium.com/mastering-c-a-hands-on-journey-through-problem-solving-and-beyond-16c9ad8afe8e
+https://www.youtube.com/channel/UCl2vVwtbL0CIeB8YKK6q4ig
 
 */

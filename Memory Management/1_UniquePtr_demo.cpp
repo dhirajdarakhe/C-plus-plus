@@ -36,14 +36,14 @@ int main() {
     // Case 2: Transferring ownership (move)
     std::unique_ptr<FileDownloader> p2 = std::move(p1);
     if (!p1) {
-        std::cout << "[main] p1 is now nullptr after move" << std::endl;
+      
     }
     p2->download();
 
-    // Case 3: Resetting pointer (old resource deleted, new one assigned)
+    // Case 3: Resetting pointer (old resource deleted, new one assigned) 
     p2.reset(new FileDownloader("log.txt"));
     p2->download();
-
+ 
     // Case 4: Releasing ownership (manual control)
     FileDownloader* rawPtr = p2.release();
     std::cout << "[main] Ownership released. Must delete manually!" << std::endl;
