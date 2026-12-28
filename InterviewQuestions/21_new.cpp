@@ -80,9 +80,9 @@ void memoryAddress(const int& x, const char& y)
 //  cout << "The memory address of 2st variable " <<static_cast<const void*>(&y) << endl;
 }
 
-int main()
+int m1ain()
 {
- int *i = {10, 12};
+//  int *i = {10, 12};
 //  char k = 'H';
 //   cout << "The memory address of 1st variable " << &k << endl;
 //  memoryAddress(i, k);
@@ -147,3 +147,25 @@ void main21() {
 //     // std::cout<< ele.x[10]<<std::endl;
 //     return 0;
 // }
+
+
+// #include <iostream>
+// using namespace std;
+
+
+int main() {
+   //  const int a = 10;  // Originally NOT const
+
+   //  int* q = const_cast<int*>(&a);
+
+   //  *q = 20;  // Safe!
+
+   //  cout << a<< " "<< *q<< endl;
+   vector<int> v;
+   for(int i =0 ; i < 100; ++i){
+      cout<<v.capacity()<<endl;
+      v.push_back(i);
+   }
+
+    return 0;
+}

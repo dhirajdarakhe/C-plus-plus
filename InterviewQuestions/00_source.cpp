@@ -15,4 +15,16 @@ https://www.youtube.com/watch?v=zuegQmMdy8M
 https://harsh05.medium.com/mastering-c-a-hands-on-journey-through-problem-solving-and-beyond-16c9ad8afe8e
 https://www.youtube.com/channel/UCl2vVwtbL0CIeB8YKK6q4ig
 
+5.LLD course
+
+
+
+
+
+
+Q
+OS, computer networks, CPU optimizations, and low latency 
+Hardware-level optimizations
+how does optimisation during complilation / gdb
+what is address sanitizer
 */
