@@ -27,4 +27,14 @@ OS, computer networks, CPU optimizations, and low latency
 Hardware-level optimizations
 how does optimisation during complilation / gdb
 what is address sanitizer
+tell me which not in your resume
+*/
+
+// ---- Theory
+/*
+
+"Forward declarations allow us to use pointers or references to a class without including its complete header. 
+This reduces header dependencies and repeated parsing, which improves compilation time.
+We include the actual header in the .cpp file wherever the complete class definition is required."
+
 */
